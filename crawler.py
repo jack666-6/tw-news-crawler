@@ -1,5 +1,4 @@
 import requests
-
 from bs4 import BeautifulSoup
 from urllib.parse import urljoin
 
@@ -50,12 +49,13 @@ def scrape_news():
                 paragraphs = content_tag.find_all('p') if content_tag else []
                 content = '\n'.join(p.get_text(strip=True) for p in paragraphs)
                 
-                # 將爬取到的內容存入字典
+                # 將爬取到的內容存入字典 (加上 URL)
                 news_item = {
                     'title': title,
                     'publish_time': publish_time,
                     'reporter': reporter,
-                    'content': content
+                    'content': content,
+                    'url': story_url   # 新增這一行
                 }
                 news_data.append(news_item)
         return news_data
